@@ -58,5 +58,6 @@
 
 ## Reference
 
+* [Features](features.md)
 * [Migration Notes](migration-notes.md)
 * [FAQ](faq.md)
