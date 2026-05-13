@@ -11,7 +11,7 @@
 
 ## Software
 
-* [The Holonic Earth Operating System](software/the-holonic-earth-operating-system.md)
+* [The Holonic Earth Operating System (THEOS)](software/the-holonic-earth-operating-system.md)
 * [The Shared Core](software/core.md)
 * [HoloSphere](software/holosphere/README.md)
   * [Federation](software/holosphere/federation.md)

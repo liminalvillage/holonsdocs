@@ -1,64 +1,111 @@
 ---
-description: A New Approach to Global Collaboration and Economic Coordination
+description: A novel social coordination protocol beyond blockchains and scarcity economics
 ---
 
-# The Holonic Earth Operating System
+# The Holonic Earth Operating System (THEOS)
 
-We introduce a groundbreaking project being developed at Liminal Village, focused on creating a new economic paradigm that addresses the challenges of coordination, resource allocation, and value exchange at all levels—from individuals to global communities. Our goal is to design a system that effectively manages the needs and yields of interconnected “households” or communities across the planet, drawing inspiration from the original meaning of the word _economy_—“household management” in Greek.
+**THEOS — The Holonic Earth Operating System** — is an open-source proposal for a novel social coordination protocol that moves beyond blockchains and conventional scarcity economics to create a coherent behavioural system for humanity, aligned with planetary boundaries.
 
-By rethinking the structure of economic relationships, we aim to move beyond the limitations of traditional, centralized systems. At Liminal Village, we are experimenting with methods to track contributions and share information about our activities in a transparent, equitable, and resilient way. We believe that by solving these economic coordination issues at the local level, we can create a scalable model that could transform how value is exchanged globally.
+The canonical introduction and living specification live at [theos.io](https://theos.io) and [docs.theos.io](https://docs.theos.io). This page is a faithful summary of that proposal; it is _not_ an extension of it. The Liminal Village software described elsewhere in these docs ([Harvest](harvest-dashboard.md), [HolonsBot](holonsbot/README.md), [HoloSphere](holosphere/README.md), the [Core](core.md) domains) is one concrete _implementation path_ for the protocol, not the protocol itself.
 
-In the following sections, I will introduce the key concepts of this new approach: the principles of holons and fractal organization, the role of membranes and shared DNA, and the development of _The Holonic Earth Operating System (theos)_. Together, these elements form the foundation for a revolutionary economic paradigm that can reshape our world and foster a sustainable, regenerative future.
+## The opportunity
 
-Understanding Holons and Fractal Organization
+Under the prevailing economy, human civilisation has achieved the height of its industrial and technological success. Yet increasing inequality, environmental degradation, and the climate crisis are forcing the question of whether the paradigm is serving people and the planet.
 
-At the core of our approach is the concept of _holons_, a term coined by philosopher Arthur Koestler to describe an entity that is both a whole and a part of a larger system. This dual nature enables holons to operate independently while contributing to the greater system.
+THEOS observes that with the advent of the internet, and with the latest advances in AI, complexity science, and distributed-systems technology, we now have the opportunity to create **novel protocol-based social coordination systems**. Widespread transition to a new paradigm no longer requires conventional political transformation; it can proceed by people **opting in** to a digital social-economic network when they are ready.
 
-In the context of our economic system, individuals, groups, communities, and even entire societies can be seen as holons. Each entity has its own identity and goals, yet all are interconnected within a multi-layered network of relationships. This holonic structure allows for a system that is adaptive, resilient, and responsive to the diverse needs of its constituents—an advantage over traditional hierarchical organizations that often struggle to accommodate such complexity.
+> The need for elected human representatives and centralised institutions is replaced with **consent-based protocols** which define how we conduct our relationships with one another and our environment.
 
-The beauty of a holonic system lies in its fractal nature, where the patterns governing interactions at one level are mirrored and repeated at other levels. This fractal organization allows information, resources, and value to flow efficiently throughout the system, fostering collaboration that is not confined by traditional boundaries.
+## The four objectives
 
-Membranes and Shared DNA: The Foundations of Collaboration
+THEOS outlines a **holonic, peer-to-peer social coordination protocol** whose core rules are designed to emergently fulfil four objectives:
 
-To create and maintain connections between individuals and groups, we introduce the concept of _membranes_. In biology, a membrane is a semi-permeable boundary that regulates what enters and exits a cell. In our economic model, membranes define the identity, purpose, and values of a collaboration or community.
+1. **Facilitate prosocial coordination** — favouring co-creation and collaboration over competition.
+2. **Fulfil psycho-physiological needs** — ensuring wellbeing for all humans.
+3. **Regenerate the planetary resource ecology** — attaining widespread abundance.
+4. **Remain viable across locations and through time** — respecting the local and global boundary conditions of place and planet.
 
-Membranes are flexible and adaptable, evolving over time as the needs and goals of their members change. Within these membranes, _shared DNA_—common values and principles—serves as the foundation for forming “pioneer relationships.” These relationships grow into larger, more complex collaborations, forming a network of communities that span across scales and domains.
+These objectives are not bolted on top of an existing economic system. They are baked into the protocol's "DNA"—the set of core rules from which collective social and economic behaviour emerges.
 
-We have developed tools, such as a Telegram bot, that can be integrated into existing communities to support collaboration and governance. These tools enable groups to track tasks, manage resources, and appreciate contributions transparently and fairly, allowing for more efficient coordination.
+THEOS adopts a **tabula rasa approach**: starting from a clean set of fundamental assumptions about our relationship with the world, rather than reinventing the prevailing macroeconomic system.
 
-Appreciation, Value Systems, and Rewards
+## Key concepts
 
-The system includes an appreciation framework, where members of a group can show recognition for each other’s contributions. The appreciation data creates a transparent record of participation, fostering _collaborative competition_—or _coopetition_—where members are motivated to contribute towards shared goals in a supportive environment.
+### The food web
 
-Each community or _membrane_ can define its own _value system_, determining which contributions are most valuable. For example, a community focused on environmental sustainability might prioritize contributions that promote renewable energy or reduce waste. This value system ensures that appreciation and rewards align with the community’s goals.
+The foundational metaphor. Earth's ecosystems form a deeply interconnected web in which species of all kinds consume and nourish one another. The human "economy" is an extension of this food web—a system for social coordination around resources to fulfil human psycho-physiological needs.
 
+Starting from this premise reframes economics as ecology rather than as a self-contained domain of monetary exchange.
 
+### The resource ecology
 
-Rewards can take various forms, from reputation scores to tangible resources like funding or opportunities. By aligning incentives with positive behaviors, the system encourages the emergence of a self-sustaining, collaborative economy.
+When producers organise to satisfy requests, they combine resources and labour into **recipes**—relations between products and their constituent components, in specified physical units. Recipes chain together into a graph called the **resource ecology**: every node is a unique type of resource; every edge is a transformation from constituents to product.
 
-Federation: Connecting Membranes Across Scales
+The resource ecology can be likened to a **transparent, shared web of supply chains** in which every resource is geo-localised. By shifting from a concealed collection of abstract, linear supply chains to a transparent geo-localised resource graph, local providers can fill gaps and optimise long supply pathways. The resource ecology **harmonises the efficiencies of globalisation with the resilience of localisation**.
 
-One of the most powerful aspects of this system is its ability to _federate_—that is, for membranes to connect and collaborate with other membranes, forming larger networks of cooperation. This federation enables cross-membrane value flows, where appreciation and resources from one community can support and enhance the activities of others.
+### Resource-based economy
 
-As more communities adopt these tools and practices, we envision the formation of a global network of collaboration and value exchange—an interconnected system capable of addressing global challenges while respecting the autonomy of local communities.<br>
+Market-based pricing is replaced with **resource-based prices**. The value of any resource equals the sum of the values of its constituent resources, cascading through recipes until the extremities of the food web—where the value graph is rooted in the most fundamental physical units, **energy and human time**.
 
-Geospatial Sociocratic Governance: A New Model for Decision-Making
+Because prices reflect true production costs—not profit, rent, or speculation—a **fair-trade economy** becomes the default. Since resource-based prices are measured in physical units rather than dollars, **economising on price directly implies economising on resources**. Cradle-to-cradle life-cycle costs are traceable from production through end-of-life, and the needs-based incentive removes any drive to produce surplus. **Sustainability and circularity become emergent consequences of the protocol.**
 
-One application of theos is in _geospatial sociocratic governance_, a decentralized model of governance based on consent and inclusion. In this model, each community or _cell_ governs itself using sociocratic principles like consent-based decision-making and double-linking, where information flows between different levels of governance.
+### Regeneration and the primacy of the commons
 
-Within theos, each cell is represented on a hexagonal grid, with each hexagon corresponding to a specific geographic or social domain. This structure enables decentralized decision-making at the local level, while connecting cells to larger regional and global networks.
+In private-property or open-access systems, individuals race to exploit their desired share of resources before they miss out, degrading the resource base in the process. This is what THEOS calls the **'tragedy of open-access'** (commonly mislabeled as the 'tragedy of the commons'). The commons is in fact an ecologically viable alternative for collectively managing and allocating resources.
 
-This model is more adaptive and inclusive than traditional hierarchical systems, allowing communities to define their own governance processes while sharing knowledge, resources, and best practices with others. By creating a responsive, context-specific approach to governance, theos supports the development of resilient and regenerative systems at all scales.
+THEOS asserts the **primacy of the commons**:
 
-Conclusion: A Path to a Regenerative Future
+* Private-property ownership and exchange of exclusion rights gives way to **stewardship** and **allocation rights** for managing shared common-pool resources.
+* People do not individually 'own' resources—they earn rights to allocate them from the commons for a time.
+* Effective stewardship is rewarded with a **regeneration incentive**, targeted at regenerating the resource commons.
 
-The Holonic Earth Operating System represents a fundamental shift in how we approach global collaboration, economic coordination, and governance. By leveraging the principles of holonic organization, fractal patterns, and decentralized decision-making, THEOS offers a comprehensive framework for addressing the complex challenges of our time.
+Every resource maintains a **reserve** with a corresponding **reserve ratio** (the percentage withheld from its available pool). The regeneration incentive is computed from this ratio and used to encourage replenishment via natural and augmented processes—starting from the fundamental resources and the carrying capacity of the planetary base. **Resources can only be extracted to fulfil needs if the resource base has been regenerated to a sufficient level.**
 
-The vision behind THEOS is to empower individuals and communities to co-create a world that is more just, sustainable, and regenerative. Through its flexible, transparent, and adaptive system, theos aligns economic activities with the needs of both people and the planet, helping us transition toward a future that serves all life on Earth.
+### Planetary boundaries
 
-By working together across scales and domains, we can unlock the collective intelligence and creativity necessary to tackle the pressing challenges of climate change, inequality, and resource depletion. The Holonic Earth Operating System offers a practical and achievable path forward, one that recognizes the interconnectedness of all life and promotes the flourishing of people, communities, and ecosystems alike.
+For any system to remain viable long-term, it requires negative feedback to stay within limits. THEOS encodes those limits at the protocol level.
 
+As the economy nears a planetary boundary for a particular resource or waste stream, the protocol **modulates its reserve ratio**. The regeneration incentive grows as the resource becomes scarce, increasing its effective price—simultaneously incentivising regeneration and disincentivising use.
 
+Targets and boundaries are not set by central authorities. They are collectively set through a **distributed consensus mechanism**—the protocol's distributed governance of the commons. The system then automatically realigns incentives for the entire network to navigate toward or away from those targets.
 
-Let us come together to build a world where collaboration, equity, and regeneration are at the heart of our economy—one that nurtures both humanity and the planet we call home.
+> Instead of post-mortem analysis after boundaries have already been crossed, crisis can be averted by **pre-emptive collective action** well before critical limits are reached.
 
+### The transition
+
+The proposed protocol provides a viable path to recover from the degraded state of human economic activities by guiding it back toward prosocial coordination, regenerating abundance, and fulfilling wellbeing—while restoring harmony between people and the planet.
+
+Crucially, the transition is **opt-in, piecewise, and non-isolating**:
+
+* Anyone who agrees with the proposed economic rules can opt in when ready.
+* No isolation from existing society is required.
+* Participants trust in **fair indirect reciprocity**—everyone else who participates is bound by the same rules and rewarded in the same way for their contributions.
+* Communities everywhere can nucleate alone but **merge when they are ready**; contributions across communities are **fungible**.
+
+By coming together around a protocol rather than negotiating institution-by-institution, a coordinated transition becomes possible with much greater breadth and speed.
+
+## Distinguishing THEOS from this documentation
+
+This `holonsdocs` site is operated by **Liminal Village** and documents a working family of software (Harvest monorepo, HolonsBot, HoloSphere, the [Core](core.md) domains, MCP server, AI UI) being built **in alignment with THEOS principles**. The two are related but distinct:
+
+* **THEOS** is the proposal — the protocol design, the objectives, the conceptual architecture. It lives at [theos.io](https://theos.io) and is a collective, open-source proposal that welcomes contribution to its refinement.
+* **The Holons software ecosystem** documented here is one **implementation path** that operationalises THEOS principles in working code: holons (the units), value equations (the protocol-aligned scoring), federation (the cross-holon trust graph), commons-aware resource tracking via [REA Accounting](rea-accounting.md), and so on.
+
+If you want the canonical protocol description, go to theos.io. If you want a working stack that puts the principles into practice today, you are already in the right place.
+
+## Contributing to THEOS
+
+THEOS is a **collective open-source proposal**. The documentation at [docs.theos.io](https://docs.theos.io) is a living gitbook—contribution to its definition and refinement is encouraged and welcome. The transition it proposes will not manifest in real communities without people willing to commit resources to co-create and bring this new economic paradigm to life. All [forms of capital](http://www.appleseedpermaculture.com/8-forms-of-capital/)—not only financial—are welcome.
+
+## Sources
+
+* [theos.io](https://theos.io) — homepage and statement of objectives
+* [docs.theos.io](https://docs.theos.io) — the living gitbook proposal
+* [docs.theos.io/the-proposition](https://docs.theos.io/the-proposition) — the four objectives and tabula-rasa framing
+* [docs.theos.io/the-food-web](https://docs.theos.io/the-food-web), [/resource-ecology](https://docs.theos.io/resource-ecology), [/resource-based-economy](https://docs.theos.io/resource-based-economy), [/regeneration](https://docs.theos.io/regeneration), [/planetary-boundaries](https://docs.theos.io/planetary-boundaries), [/the-transition](https://docs.theos.io/the-transition) — the core concept pages summarized above
+
+## See also
+
+* [What is a Holon?](../getting-started/what-is-a-holon.md) — how holons operationalize the protocol
+* [Funding Flow](../getting-started/funding-flow.md) — the economic-layer mechanics used by the working implementation
+* [Glossary](../getting-started/glossary.md) — vocabulary used across these docs

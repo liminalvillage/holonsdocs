@@ -18,7 +18,7 @@ Example:
 /appreciate @laura for taking care of the garden
 ```
 
-Each appreciation is a public, attributable signal. Over time, these signals accumulate into a transparent record of participation, visible to the whole holon via `/status`. The record fosters what THEOS calls **coopetition**—collaborative competition where members are motivated to contribute toward shared goals in a supportive environment rather than to extract individual reward.
+Each appreciation is a public, attributable signal. Over time, these signals accumulate into a transparent record of participation, visible to the whole holon via `/status`. The record fosters **coopetition**—collaborative competition where members are motivated to contribute toward shared goals in a supportive environment rather than to extract individual reward. This is one of the patterns that operationalises [THEOS](../the-holonic-earth-operating-system.md)'s first objective: "facilitate prosocial coordination, favouring co-creation and collaboration over competition."
 
 See [HolonsBot commands](../holonsbot/holonsbot-commands.md) for the full appreciation, status, and weights interface.
 

@@ -14,11 +14,11 @@ A holon is something that is **both a whole and a part**. In the Holons protocol
 
 ### What's the difference between Holons, THEOS, and Holonic Funding?
 
-* **Holons** — the open-source protocol and the broader idea (the umbrella term).
-* **THEOS (The Holonic Earth Operating System)** — the project at Liminal Village that builds and applies the protocol.
-* **Holonic Funding** — the economic/financial layer of the protocol (splitters, threshold buckets, value equations, federation).
+* **THEOS (The Holonic Earth Operating System)** — the broader open-source proposal at [theos.io](https://theos.io). Describes a holonic, peer-to-peer social coordination protocol aligned with planetary boundaries.
+* **Holons** — colloquial shorthand for the protocol THEOS describes, and for working implementations of it (such as the Liminal Village software ecosystem documented in these docs).
+* **Holonic Funding** — the economic/financial layer of the implementation (splitters, threshold buckets, value equations, federation).
 
-See the [glossary's naming section](getting-started/glossary.md#names-of-the-things-clarified).
+See the [glossary's naming section](getting-started/glossary.md#names-of-the-things-clarified) and [THEOS](software/the-holonic-earth-operating-system.md).
 
 ### What's the difference between HoloSphere and HolonsBot?
 

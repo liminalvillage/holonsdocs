@@ -12,10 +12,10 @@ If a term you encounter is missing here, treat it as a gap to be filled, not as 
 
 Before the glossary proper: four names that get used across the docs and are sometimes confused.
 
-* **Holons** — the open-source protocol and the broader idea. The umbrella term.
-* **The Holonic Earth Operating System (THEOS)** — the project at Liminal Village that develops and applies the Holons protocol. Use "THEOS" when referring to the specific implementation and vision; use "Holons" when referring to the protocol itself.
-* **Holonic Funding** — the economic/financial layer of the protocol: splitters, threshold buckets, value equations, federation. The subject of the [Funding Flow](funding-flow.md) whitepaper.
-* **HoloSphere** — a separate piece of software: a JavaScript library for spatial, holonic data using H3 geospatial indexing and GunDB. Used as the substrate for geographic holons. See [HoloSphere](../software/holosphere/README.md).
+* **THEOS — The Holonic Earth Operating System** — the canonical, broader open-source proposal at [theos.io](https://theos.io). Describes a _holonic, peer-to-peer social coordination protocol_ aligned with planetary boundaries. See [THEOS](../software/the-holonic-earth-operating-system.md).
+* **Holons** — colloquial shorthand for the protocol THEOS describes, and for working implementations of it (the Liminal Village software ecosystem documented in these docs is one such implementation).
+* **Holonic Funding** — the economic/financial layer of the implementation: splitters, threshold buckets, value equations, federation. The subject of the [Funding Flow](funding-flow.md) whitepaper.
+* **HoloSphere** — a JavaScript library for spatial, holonic data using H3 geospatial indexing and GunDB. The substrate for geographic holons. See [HoloSphere](../software/holosphere/README.md).
 * **HolonsBot** — the Telegram bot that operationalizes a Managed Holon. See [HolonsBot](../software/holonsbot/README.md).
 
 ## Glossary
@@ -116,7 +116,7 @@ A primitive that accumulates resources until a minimum is met, then either distr
 
 ### THEOS
 
-See [the names section above](#names-of-the-things-clarified).
+The Holonic Earth Operating System — see [the names section above](#names-of-the-things-clarified) and the [THEOS](../software/the-holonic-earth-operating-system.md) page. Pronunciation: _theh-os_.
 
 ### Value Equation
 
