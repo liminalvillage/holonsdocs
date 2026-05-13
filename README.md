@@ -27,3 +27,41 @@ Holons are a shift in how we collaborate. They enable a move from competitive si
 This introduction serves as a doorway into the architecture, patterns, and use cases that follow. The pages ahead explore how holons can be applied to real-world coordination challenges: from funding regenerative projects, to running nonprofits, to enabling bioregional governance, mutual credit, disaster relief, and new forms of digital organizations.
 
 Holons are a foundation for a future in which collaboration scales with trust, transparency, and shared purpose. Welcome.
+
+## Where to start
+
+These docs cover three layers: the **protocol** (what holons are and how they coordinate), the **software** (the working implementation), and the **applications** (concrete use cases).
+
+```
+                    Application Areas
+              (Non-profits · Bioregions · DAOs ·
+               Disaster Relief · Family · Hubs · …)
+                            │
+                            ▼
+                ┌────────────────────────┐
+                │     Holons protocol    │
+                │   membrane · splitter  │
+                │ value equation · DNA · │
+                │   federation · zones   │
+                └───────────┬────────────┘
+                            │
+                            ▼
+                ┌────────────────────────┐
+                │   Software (Harvest)   │
+                │ web · telegram · CLI · │
+                │  AI agent · MCP server │
+                │     @holons/core       │
+                │       HoloSphere       │
+                └────────────────────────┘
+```
+
+A recommended reading order:
+
+1. **[What is a Holon?](getting-started/what-is-a-holon.md)** — the 5-minute conceptual frame.
+2. **[Run Your First Holon](getting-started/run-your-first-holon.md)** — practical levels from a chat group to an MCP-callable federated holon.
+3. **[Funding Flow](getting-started/funding-flow.md)** — the economic layer (splitters, thresholds, value equations, federation).
+4. **[Glossary](getting-started/glossary.md)** — the single source of truth for vocabulary.
+5. **[Harvest](software/harvest-dashboard.md)** and **[The Shared Core](software/core.md)** — the software architecture.
+6. **[Application Areas](application-areas/)** — concrete scenarios.
+
+If you're returning after a while, see [Migration Notes](migration-notes.md) for what's moved. If you're stuck, the [FAQ](faq.md) probably has the answer.

@@ -1,19 +1,141 @@
+---
+description: The distributed substrate that every Holons UI reads from and writes to
+---
+
 # HoloSphere
 
-## HoloSphere
+**HoloSphere** is the storage substrate of the Holons ecosystem. It is a JavaScript library that combines [H3 geospatial indexing](https://h3geo.org) for hierarchical addressing with [GunDB](https://gun.eco) for distributed, peer-to-peer storage. Every interface in [Harvest](../harvest-dashboard.md)—the web dashboard, the Telegram bot, the CLI, the AI agent, the [MCP server](../mcp-server.md)—writes to and reads from HoloSphere. That shared substrate is what makes the system **one source of truth** despite having many user-facing surfaces.
 
-HoloSphere is a JavaScript library that provides a spatial data management system using H3 geospatial indexing and GunDB for distributed storage. It enables you to store, validate, and retrieve data organized by geographic location using holonic principles.
+This page is the conceptual introduction. For the full API reference, see [HoloSphere API Reference](#api-reference) below.
 
-### What is a Holon?
+## The shape of the substrate
 
-A holon (from Greek 'holos' meaning whole, with suffix 'on' meaning part) is simultaneously a whole and a part. In HoloSphere, holons are implemented as hierarchical geographic cells that can:
+HoloSphere is organized around three concepts:
 
-1. Act as autonomous units (storing their own data)
-2. Be part of larger holons (through H3's hierarchical structure)
-3. Contain smaller holons (through subdivision)
-4. Interact with peer holons (through the distributed network)
+* **Holons** — units identified by an H3 cell (or, in non-geographic use, by any string ID). A holon is a folder; everything else lives inside it.
+* **Lenses** — named categories of data within a holon (`tasks`, `expenses`, `rea_events`, `dna_sequence`, `proposals`, …). Each lens is independent: writing to one doesn't touch the others.
+* **Items** — individual records inside a lens, each keyed by its own `id`.
 
-#### Holonic Architecture
+```
+holon (H3 cell or string ID)
+├── lens "tasks"
+│   ├── item "task-abc123"
+│   └── item "task-def456"
+├── lens "expenses"
+│   └── item "expense-789"
+├── lens "rea_events"
+│   └── …
+└── lens "dna_sequence"
+    └── …
+```
+
+Every domain in `@holons/core` is the authority over one or more lenses—[Tasks](../tasks.md) owns `tasks`, [Council](../council.md) owns `proposals`, [REA Accounting](../rea-accounting.md) owns `rea_events`, and so on. HoloSphere itself is **content-agnostic**: it doesn't know what's in a lens, only how to store it, propagate it, and validate it against a schema if one is set.
+
+## Why H3
+
+H3 is Uber's hierarchical hexagonal geospatial indexing system. It maps any `(lat, lng)` to a hex cell at any of 16 resolutions, and provides constant-time parent/child/neighbor lookups.
+
+HoloSphere uses H3 because:
+
+* **Hierarchy is free.** A neighborhood holon's parent is a city holon; its children are block-level holons. No bespoke region trees.
+* **Aggregation is natural.** "Roll up all environmental readings for this region" maps directly to `cellToChildren()` followed by `getAll()` on each child.
+* **Neighbors are addressable.** Adjacent holons can subscribe to each other's lenses without configuring relationships individually.
+* **Stable IDs.** Two clients computing the H3 index for the same `(lat, lng, resolution)` always get the same cell, so they always end up writing to the same holon.
+
+A holon doesn't have to be geographic. A community, a project, a dataset—anything can be a holon if you give it an ID. H3 is the **default** addressing scheme, not a requirement.
+
+## Why GunDB
+
+GunDB is a decentralized, real-time, peer-to-peer database. HoloSphere uses it because:
+
+* **No central server.** Holons can run on relays, on phones, on Raspberry Pis—the data finds its way.
+* **Real-time by default.** Every read can subscribe; updates propagate to all peers.
+* **Conflict-free for the common case.** GunDB's CRDT model handles concurrent writes without bespoke conflict resolution.
+* **Offline-tolerant.** A peer that goes offline picks up missed writes when it reconnects.
+
+The trade-off is that GunDB is eventually consistent and not transactional. HoloSphere works with this rather than around it: domains are designed so that "out-of-order writes" produce sensible end states.
+
+## Multi-scale operations
+
+The combination of H3 + GunDB lets HoloSphere support operations across scales naturally:
+
+* **Localized** — query one holon, get its own data.
+* **Delocalized / aggregated** — query a parent, get a roll-up across children.
+* **Hybrid** — subscribe to a holon and propagate computed summaries upward (e.g., "regenerative practices reported per bioregion").
+
+This is what makes [federation](federation.md) practical: a network of holons can share data along the H3 hierarchy or along explicit federation edges, with one consistent API.
+
+## Lenses, schemas, and validation
+
+A lens can be left untyped or constrained to a JSON Schema:
+
+```javascript
+await sphere.setSchema('temperature', {
+  type: 'object',
+  properties: {
+    id: { type: 'string' },
+    temperature: { type: 'number' },
+    timestamp: { type: 'number' },
+  },
+  required: ['id', 'temperature', 'timestamp'],
+});
+```
+
+In **strict mode**, writes that violate the schema are rejected at the substrate layer. This is what lets domains evolve independently without stepping on each other—the `tasks` schema doesn't know or care what shape `expenses` is.
+
+Lenses without a schema accept arbitrary JSON. This is the **default**, and is appropriate for most domain data, which is typed at the `@holons/core` layer instead.
+
+## Identity-aware writes
+
+In the Holons monorepo, raw HoloSphere puts and gets are wrapped by the **identity-aware layer** in `@holons/core/holosphere`:
+
+* `writeWithIdentity(holonId, lens, item, actor)` — attaches the writing actor to the record, used for attribution in scoring and federation.
+* `canWriteToHolon(holonId, actor)` — checks whether an actor has standing to write to a holon (e.g., is a member, is in the right zone).
+
+The MCP server and AI UI both resolve their actor through this layer, so every write is attributable regardless of which interface emitted it.
+
+## Federation
+
+Federation is the system that lets two HoloSphere spaces share data while keeping a single source of truth. A space adds another to its **federation list**; the other space adds the first to its **notify list**. Reads on federated lenses resolve transparently across the relationship.
+
+Federation supports **soul references** (lightweight pointers) by default, so propagating data between spaces doesn't duplicate storage—the original lives in one space, and the federated copy resolves to it on read.
+
+For the full federation model, see [Federation](federation.md).
+
+## Installation
+
+```bash
+npm install holosphere
+```
+
+```javascript
+import HoloSphere from 'holosphere';
+
+const sphere = new HoloSphere('my-app');
+const holon = await sphere.getHolon(40.7128, -74.0060, 7); // NYC at resolution 7
+
+await sphere.put(holon, 'observations', {
+  id: 'obs-001',
+  temperature: 22.5,
+  timestamp: Date.now(),
+});
+```
+
+In a Holons monorepo deployment, you don't usually instantiate HoloSphere yourself—`@holons/core/holosphere` provides a factory that every UI shares, configured by `HOLONS_PEER` and `HOLONS_APP` env vars (see [MCP Server](../mcp-server.md#holosphere-connection)).
+
+## See also
+
+* [Federation](federation.md) — cross-space data sharing
+* [Harvest](../harvest-dashboard.md) — the monorepo whose interfaces all share one HoloSphere namespace
+* [MCP Server](../mcp-server.md) — the MCP layer that exposes the substrate to external agents
+
+---
+
+# API Reference
+
+The remainder of this page is the canonical API reference for the standalone HoloSphere library.
+
+## Holonic Architecture
 
 HoloSphere implements holonic architecture in two ways:
 
@@ -46,218 +168,86 @@ await sphere.put(holon, 'social', {
 });
 ```
 
-#### Use Cases
+## Use Cases
 
-1. **Localized Structures**
-   * Local environmental monitoring
-   * Community event coordination
-   * Neighborhood resource sharing
-   * Municipal service management
+### Localized structures
 
 ```javascript
-// Example: Local air quality monitoring
 async function monitorLocalAir(lat, lng) {
     const neighborhood = await sphere.getHolon(lat, lng, 9);
-    
-    // Store reading
+
     await sphere.put(neighborhood, 'air-quality', {
         id: `reading-${Date.now()}`,
         pm25: 12.5,
         timestamp: Date.now()
     });
-    
-    // Get local trends
+
     const readings = await sphere.getAll(neighborhood, 'air-quality');
 }
 ```
 
-2. **Delocalized Structures**
-   * Regional data aggregation
-   * Cross-boundary collaboration
-   * Distributed decision making
-   * Resource flow tracking
+### Delocalized structures
 
 ```javascript
-// Example: Regional resource coordination
 async function coordinateResources(region) {
-    // Get all sub-holons
     const localities = h3.cellToChildren(region, h3.getResolution(region) + 1);
-    
-    // Gather resource data from each locality
+
     const resources = await Promise.all(
         localities.map(async locality => {
             return sphere.getAll(locality, 'resources');
         })
     );
-    
-    // Compute summaries for parent holon
+
     await sphere.compute(region, 'resources', 'summarize');
 }
 ```
 
-3. **Hybrid Structures**
-   * Adaptive governance systems
-   * Scalable social networks
-   * Emergency response coordination
-   * Supply chain management
+### Hybrid structures
 
 ```javascript
-// Example: Emergency response system
 async function coordinateEmergency(incident) {
     const epicenter = await sphere.getHolon(incident.lat, incident.lng, 8);
     const region = h3.cellToParent(epicenter, 6);
-    
-    // Local response
+
     await sphere.put(epicenter, 'emergencies', {
         id: incident.id,
         type: incident.type,
         severity: incident.severity
     });
-    
-    // Regional coordination
+
     const nearbyResources = await sphere.getAll(region, 'resources');
-    
-    // Subscribe to updates
+
     sphere.subscribe(epicenter, 'emergencies', (data) => {
         updateResponsePlan(data);
     });
 }
 ```
 
-#### Key Benefits
-
-1. **Scalability**: Holons can be nested infinitely, allowing systems to scale organically
-2. **Autonomy**: Each holon manages its own data while participating in larger structures
-3. **Flexibility**: Systems can be organized both hierarchically and peer-to-peer
-4. **Resilience**: Distributed storage ensures no single point of failure
-5. **Adaptability**: Structures can evolve based on changing needs
-
-### Installation
-
-```bash
-npm install holosphere
-```
-
-### Quick Start
+## Constructor
 
 ```javascript
-import HoloSphere from 'holosphere';
-
-// Initialize HoloSphere
-const sphere = new HoloSphere('my-app');
-
-// Store data at a location
-const holon = await sphere.getHolon(40.7128, -74.0060, 7); // NYC at resolution 7
-await sphere.put(holon, 'observations', {
-    id: 'obs-001',
-    temperature: 22.5,
-    timestamp: Date.now()
-});
+new HoloSphere(
+    appName,    // String: Namespace for your application
+    strict,     // Boolean: Enable strict schema validation (default: false)
+    openaikey   // String: Optional OpenAI API key for AI features
+)
 ```
 
-### Real-World Examples
+## Core methods
 
-#### Environmental Monitoring System
+* `async getHolon(lat, lng, resolution)` — Get H3 index for coordinates
+* `async put(holon, lens, data)` — Store data
+* `async get(holon, lens, key)` — Retrieve specific data
+* `async getAll(holon, lens)` — Retrieve all data
+* `async delete(holon, lens, key)` — Delete specific data
+* `async deleteAll(holon, lens)` — Delete all data
+* `async setSchema(lens, schema)` — Set JSON schema for validation
+* `async getSchema(lens)` — Get current schema
+* `subscribe(holon, lens, callback)` — Listen for changes
 
-```javascript
-// Define a schema for temperature readings
-const tempSchema = {
-    type: 'object',
-    properties: {
-        id: { type: 'string' },
-        temperature: { type: 'number' },
-        humidity: { type: 'number' },
-        timestamp: { type: 'number' }
-    },
-    required: ['id', 'temperature', 'timestamp']
-};
-
-// Set up the system
-const sphere = new HoloSphere('env-monitor', true); // strict mode enabled
-await sphere.setSchema('temperature', tempSchema);
-
-// Store a reading
-async function storeReading(lat, lng, temp, humidity) {
-    const holon = await sphere.getHolon(lat, lng, 8);
-    const reading = {
-        id: `temp-${Date.now()}`,
-        temperature: temp,
-        humidity: humidity,
-        timestamp: Date.now()
-    };
-    
-    return sphere.put(holon, 'temperature', reading);
-}
-
-// Get all readings for an area
-async function getAreaReadings(lat, lng) {
-    const holon = await sphere.getHolon(lat, lng, 8);
-    return sphere.getAll(holon, 'temperature');
-}
-
-// Monitor an area for new readings
-function monitorArea(lat, lng, callback) {
-    const holon = sphere.getHolon(lat, lng, 8);
-    sphere.subscribe(holon, 'temperature', callback);
-}
-```
-
-#### Location-Based Content System
+## Data validation
 
 ```javascript
-// Initialize with AI capabilities for content summarization
-const sphere = new HoloSphere('local-content', false, 'your-openai-key');
-
-// Define content schema
-const contentSchema = {
-    type: 'object',
-    properties: {
-        id: { type: 'string' },
-        title: { type: 'string' },
-        content: { type: 'string' },
-        author: { type: 'string' },
-        timestamp: { type: 'number' }
-    },
-    required: ['id', 'title', 'content', 'author']
-};
-
-await sphere.setSchema('articles', contentSchema);
-
-// Post content for a location
-async function postLocalContent(lat, lng, title, content, author) {
-    const holon = await sphere.getHolon(lat, lng, 7);
-    const article = {
-        id: `article-${Date.now()}`,
-        title,
-        content,
-        author,
-        timestamp: Date.now()
-    };
-    
-    await sphere.put(holon, 'articles', article);
-    
-    // Generate summaries for parent areas
-    await sphere.compute(holon, 'articles', 'summarize');
-}
-
-// Get content for multiple zoom levels
-async function getAreaContent(lat, lng) {
-    const holon = await sphere.getHolon(lat, lng, 7);
-    const scales = sphere.getHolonScalespace(holon);
-    
-    const content = {};
-    for (const scale of scales) {
-        content[scale] = await sphere.getAll(scale, 'articles');
-    }
-    
-    return content;
-}
-```
-
-#### Data Validation Example
-
-```javascript
-// Strict validation with custom schema
 const sphere = new HoloSphere('validated-data', true);
 
 const measurementSchema = {
@@ -274,91 +264,13 @@ const measurementSchema = {
 };
 
 await sphere.setSchema('measurements', measurementSchema);
-
-// This will succeed
-await sphere.put(holon, 'measurements', {
-    id: 'measure-1',
-    value: 42.5,
-    unit: 'celsius',
-    accuracy: 0.1,
-    timestamp: Date.now()
-});
-
-// This will fail due to schema validation
-await sphere.put(holon, 'measurements', {
-    id: 'measure-2',
-    value: "invalid", // wrong type
-    extra: "field"    // not allowed
-});
 ```
 
-### API Reference
+In strict mode, writes that don't match the schema are rejected.
 
-#### Constructor
+## Federation API
 
-```javascript
-new HoloSphere(
-    appName,    // String: Namespace for your application
-    strict,     // Boolean: Enable strict schema validation (default: false)
-    openaikey   // String: Optional OpenAI API key for AI features
-)
-```
-
-#### Core Methods
-
-* `async getHolon(lat, lng, resolution)` - Get H3 index for coordinates
-* `async put(holon, lens, data)` - Store data
-* `async get(holon, lens, key)` - Retrieve specific data
-* `async getAll(holon, lens)` - Retrieve all data
-* `async delete(holon, lens, key)` - Delete specific data
-* `async deleteAll(holon, lens)` - Delete all data
-* `async setSchema(lens, schema)` - Set JSON schema for validation
-* `async getSchema(lens)` - Get current schema
-* `subscribe(holon, lens, callback)` - Listen for changes
-
-### Storage Architecture
-
-Data in HoloSphere is organized by:
-
-* **Holons**: H3 geographic indexes
-* **Lenses**: Data categories/types
-* **Items**: Individual data entries with unique IDs
-
-### Dependencies
-
-* h3-js: Uber's H3 geospatial indexing
-* gun: Decentralized database
-* ajv: JSON Schema validation
-* openai: AI capabilities (optional)
-
-### License
-
-GPL-3.0-or-later
-
-## HoloSphere Federation
-
-HoloSphere provides a federation system that allows spaces to share data and messages across different holons. This document outlines the federation functionality and how to use it.
-
-### Core Federation Features
-
-#### Space Federation
-
-* Create relationships between spaces with clear source-target connections
-* Use soul references to maintain a single source of truth
-* Control data propagation between federated spaces
-* Manage notification settings for each space
-
-#### Message Federation
-
-* Track messages across federated spaces
-* Maintain message relationships between original and federated copies
-* Update messages consistently across all federated spaces
-
-### API Reference
-
-#### Space Federation
-
-**`federate(spaceId1, spaceId2, password1, password2, bidirectional)`**
+### `federate(spaceId1, spaceId2, password1, password2, bidirectional)`
 
 Creates a federation relationship between two spaces.
 
@@ -368,112 +280,40 @@ await holosphere.federate('space1', 'space2', 'pass1', 'pass2');
 
 This sets up:
 
-* space1.federation includes space2
-* space2.notify includes space1
+* `space1.federation` includes `space2`
+* `space2.notify` includes `space1`
 
-Parameters:
-
-* `spaceId1`: First space ID (source space)
-* `spaceId2`: Second space ID (target space)
-* `password1`: Optional password for first space
-* `password2`: Optional password for second space
-* `bidirectional`: Whether to set up bidirectional notifications (default: true, but generally not needed)
-
-#### Data Propagation
-
-**`propagate(holon, lens, data, options)`**
+### `propagate(holon, lens, data, options)`
 
 Propagates data to federated spaces.
 
 ```javascript
 await holosphere.propagate('space1', 'items', data, {
-  useReferences: true,         // Default: uses soul references 
-  targetSpaces: ['space2']     // Optional: specific targets
+  useReferences: true,         // default: uses soul references
+  targetSpaces: ['space2']     // optional: specific targets
 });
 ```
 
-Parameters:
-
-* `holon`: The holon identifier
-* `lens`: The lens identifier
-* `data`: The data to propagate
-* `options`: Propagation options
-
-Alternatively, you can use auto-propagation:
+Or use auto-propagation on every write:
 
 ```javascript
 await holosphere.put('space1', 'items', data, null, {
-  autoPropagate: true  // Enable auto-propagation
+  autoPropagate: true,
 });
 ```
 
-#### Message Federation
+### Soul references
 
-**`federateMessage(originalChatId, messageId, federatedChatId, federatedMessageId, type)`**
+When using the default `useReferences: true`:
 
-Tracks a federated message across different chats.
+1. Only a lightweight reference is stored in the federated space.
+2. The reference contains the original item's ID and soul path.
+3. On access, the reference is resolved to the original data.
+4. Changes to the original are immediately visible through references.
 
-```javascript
-await holosphere.federateMessage('chat1', 'msg1', 'chat2', 'msg2', 'quest');
-```
+Single source of truth, no storage duplication.
 
-**`getFederatedMessages(originalChatId, messageId)`**
-
-Gets all federated messages for a given original message.
-
-```javascript
-const messages = await holosphere.getFederatedMessages('chat1', 'msg1');
-```
-
-**`updateFederatedMessages(originalChatId, messageId, updateCallback)`**
-
-Updates a message across all federated chats.
-
-```javascript
-await holosphere.updateFederatedMessages('chat1', 'msg1', async (chatId, messageId) => {
-    // Update message in this chat
-});
-```
-
-### Usage Example
-
-```javascript
-// Create federation between spaces
-await holosphere.federate('space1', 'space2');
-
-// Store data in space1
-const data = { id: 'item1', value: 42 };
-await holosphere.put('space1', 'items', data);
-
-// Propagate to federated spaces
-await holosphere.propagate('space1', 'items', data);
-
-// Retrieve data from space2 (will resolve the reference)
-const item = await holosphere.get('space2', 'items', 'item1');
-
-// Track a federated message
-await holosphere.federateMessage('chat1', 'msg1', 'chat2', 'msg2', 'quest');
-
-// Update message across all federated chats
-await holosphere.updateFederatedMessages('chat1', 'msg1', async (chatId, messageId) => {
-    await updateMessageInChat(chatId, messageId);
-});
-```
-
-### Soul References
-
-When using the default `useReferences: true` with propagation:
-
-1. Only a lightweight reference is stored in the federated space
-2. The reference contains the original item's ID and soul path
-3. When accessed, the reference is automatically resolved to the original data
-4. Changes to the original data are immediately visible through references
-
-This maintains a single source of truth while keeping storage efficient.
-
-### Federation Structure
-
-The federation system uses two key arrays to manage relationships:
+### Federation structure
 
 ```javascript
 {
@@ -484,3 +324,29 @@ The federation system uses two key arrays to manage relationships:
     timestamp: number
 }
 ```
+
+### Message federation
+
+```javascript
+// Track a federated message across chats
+await holosphere.federateMessage('chat1', 'msg1', 'chat2', 'msg2', 'quest');
+
+// Look up all federated copies
+const messages = await holosphere.getFederatedMessages('chat1', 'msg1');
+
+// Update across all federated chats
+await holosphere.updateFederatedMessages('chat1', 'msg1', async (chatId, messageId) => {
+    await updateMessageInChat(chatId, messageId);
+});
+```
+
+## Dependencies
+
+* `h3-js` — Uber's H3 geospatial indexing
+* `gun` — Decentralized database
+* `ajv` — JSON Schema validation
+* `openai` — AI capabilities (optional)
+
+## License
+
+GPL-3.0-or-later

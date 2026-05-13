@@ -3,14 +3,30 @@
 ## Getting Started
 
 * [Introduction](README.md)
+* [What is a Holon?](getting-started/what-is-a-holon.md)
+* [Run Your First Holon](getting-started/run-your-first-holon.md)
+* [Glossary](getting-started/glossary.md)
 * [Funding Flow](getting-started/funding-flow.md)
+* [Funding Flow Whitepaper](getting-started/funding-flow-whitepaper.md)
 
 ## Software
 
 * [The Holonic Earth Operating System](software/the-holonic-earth-operating-system.md)
+* [The Shared Core](software/core.md)
 * [HoloSphere](software/holosphere/README.md)
   * [Federation](software/holosphere/federation.md)
-* [Harvest 🌱 Dashboard](software/harvest-dashboard.md)
+* [Harvest 🌱](software/harvest-dashboard.md)
+* [MCP Server](software/mcp-server.md)
+* [Tasks](software/tasks.md)
+* [Council](software/council.md)
+* [Scoring](software/scoring.md)
+* [REA Accounting](software/rea-accounting.md)
+* [DNA](software/dna.md)
+* [Library](software/library.md)
+* [Expenses](software/expenses.md)
+* [Federation (Core Domain)](software/federation.md)
+* [Text UI](software/text-ui.md)
+* [AI UI](software/ai-ui.md)
 * [Holons types (flavor)](software/holons-types-flavor/README.md)
   * [Splitter Holon](software/holons-types-flavor/splitter-holon.md)
   * [Managed Holon](software/holons-types-flavor/managed-holon.md)
@@ -39,3 +55,8 @@
 * [Game B](application-areas/game-b.md)
 * [Family Management System](application-areas/family-management-system.md)
 * [Hubs Network](application-areas/hubs-network.md)
+
+## Reference
+
+* [Migration Notes](migration-notes.md)
+* [FAQ](faq.md)
