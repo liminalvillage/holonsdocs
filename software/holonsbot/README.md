@@ -138,4 +138,12 @@ This creates a seamless flow from **spoken need → interpretable action → aud
 
 ***
 
-###
+### Getting started with HolonsBot
+
+To put HolonsBot to work in your community:
+
+1. Follow [Setting up your holonic organization](../../daos/setting-up-your-holonic-organization.md) to create the chat structure and add the bot.
+2. Use [Managing your organization](../../daos/managing-your-organization.md) for ongoing coordination patterns.
+3. Reference the full [HolonsBot commands](holonsbot-commands.md) list for the available verbs.
+
+For the conceptual frame of what HolonsBot is doing under the hood, see [Managed Holon](../holons-types-flavor/managed-holon.md) and the [Glossary](../../getting-started/glossary.md).

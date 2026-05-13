@@ -34,7 +34,6 @@
 * `/assignroles` - Assigns roles to members of the community based on their actions
 * `/setroles [roles]` - Defines roles within the community
   * Example: `/setroles cook, gardener`
-*
 
 ### Shopping & Expenses
 
